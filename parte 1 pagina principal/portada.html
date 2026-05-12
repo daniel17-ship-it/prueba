@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monumentos de España - Descubre su historia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primario: #AA151B;
+            --color-secundario: #F1BF00;
+            --color-texto: #2B2B2B;
+            --color-texto-claro: #FFFFFF;
+            --color-fondo: #FFFFFF;
+            --color-fondo-oscuro: #2B2B2B;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primario);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+            border-radius: 0 0 5px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dropdown-idiomas {
+            position: relative;
+            display: inline-block;
+        }
+        .btn-idioma {
+            background-color: var(--color-secundario);
+            border: 2px solid transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #000000;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-idioma i {
+            font-size: 0.8rem;
+        }
+        .btn-idioma:hover, .btn-idioma:focus {
+            background-color: #d9a800;
+            border-color: #000000;
+        }
+        .dropdown-contenido {
+            display: none;
+            position: absolute;
+            background-color: var(--color-secundario);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+        .dropdown-contenido a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .dropdown-contenido a:hover {
+            background-color: #d9a800;
+        }
+        .dropdown-idiomas:hover .dropdown-contenido {
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 500;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        nav a:hover, nav a:focus {
+            border-bottom-color: #000000;
+            outline: none;
+        }
+
+        .boton-explorar {
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .boton-explorar:hover, .boton-explorar:focus {
+            background-color: #333333;
+            border-color: var(--color-secundario);
+            outline: none;
+        }
+
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            padding: 3rem 0 2rem;
+        }
+
+        .hero-text {
+            flex: 1 1 300px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            color: var(--color-primario);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .mensaje-dinamico {
+            background-color: var(--color-secundario);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .hero-text p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--color-texto);
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primario);
+            color: #FFFFFF;
+            padding: 0.9rem 2.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 40px;
+            display: inline-block;
+            box-shadow: 0 6px 14px rgba(170,21,27,0.3);
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #8B1217;
+            box-shadow: 0 8px 18px rgba(170,21,27,0.4);
+            border-color: var(--color-secundario);
+            outline: none;
+        }
+
+        .slider-container {
+            flex: 1 1 400px;
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .slider-imagenes {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            aspect-ratio: 16/9;
+            border: 4px solid var(--color-primario);
+            border-radius: 12px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: 0.3s;
+            z-index: 10;
+        }
+        .slider-btn:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        .prev {
+            left: 10px;
+        }
+        .next {
+            right: 10px;
+        }
+
+        .hero-collage {
+            flex: 1 1 400px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 12px;
+            aspect-ratio: 4/3;
+            max-height: 380px;
+        }
+        .collage-item {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid var(--color-primario);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .collage-item:hover, .collage-item:focus-within {
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -5px rgba(170,21,27,0.4);
+            border-color: var(--color-secundario);
+        }
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .collage-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; }
+        .collage-item:nth-child(2) { grid-column: 3 / 5; grid-row: 1 / 2; }
+        .collage-item:nth-child(3) { grid-column: 1 / 2; grid-row: 2 / 3; }
+        .collage-item:nth-child(4) { grid-column: 2 / 4; grid-row: 2 / 3; }
+        .collage-item:nth-child(5) { grid-column: 4 / 5; grid-row: 2 / 3; }
+
+        .steps-section {
+            background-color: var(--color-fondo-oscuro);
+            color: #FFFFFF;
+            padding: 3.5rem 1rem;
+            margin: 2rem 0;
+            box-shadow: inset 0 8px 12px rgba(0,0,0,0.5);
+        }
+        .steps-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .steps-container h2 {
+            color: var(--color-secundario);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+        }
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .step-card {
+            flex: 1 1 280px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 28px;
+            backdrop-filter: blur(2px);
+            border: 1px solid #3a3a3a;
+            transition: 0.2s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .step-card:hover, .step-card:focus-within {
+            background: rgba(255,255,255,0.09);
+            border-color: var(--color-secundario);
+            transform: translateY(-5px);
+        }
+        .step-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-bottom: 3px solid var(--color-secundario);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a1a1a;
+        }
+        .step-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            display: block;
+            padding: 10px;
+        }
+        .step-content {
+            padding: 1.8rem 1.5rem 2rem;
+        }
+        .step-content h3 {
+            color: #FFFFFF;
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-left: 6px solid var(--color-secundario);
+            padding-left: 0.8rem;
+        }
+        .step-content p {
+            color: #CCCCCC;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .spain-showcase {
+            padding: 3rem 0;
+        }
+        .spain-showcase h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--color-texto);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-left: 10px solid var(--color-primario);
+            padding-left: 1.5rem;
+        }
+        .spain-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+        .spain-block.reverse {
+            flex-direction: row-reverse;
+        }
+        .spain-block-text {
+            flex: 2 1 400px;
+        }
+        .spain-block-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--color-texto);
+            text-align: justify;
+        }
+        .spain-block-text strong {
+            color: var(--color-primario);
+            font-weight: 700;
+        }
+        .spain-block-image {
+            flex: 1 1 300px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.2);
+            border: 3px solid var(--color-primario);
+            transition: transform 0.3s;
+        }
+        .spain-block-image:hover {
+            transform: scale(1.02);
+        }
+        .spain-block-image img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .callout-red {
+            background-color: var(--color-primario);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            border-radius: 80px;
+            margin: 2rem 0;
+            border: 2px solid var(--color-secundario);
+            box-shadow: 0 8px 16px rgba(170,21,27,0.3);
+        }
+
+        .image-gallery-2 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+            justify-content: center;
+            align-items: stretch;
+        }
+        .gallery-item {
+            flex: 1 1 300px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.25);
+            border: 3px solid var(--color-primario);
+            transition: all 0.3s ease;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 280px;
+            max-height: 350px;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -6px rgba(170,21,27,0.4);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item img.imagen-completa {
+            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            background-color: #f8f8f8;
+            padding: 10px;
+        }
+
+        .testimonials-section {
+            background: #e9e9e9;
+            padding: 3.5rem 1rem;
+        }
+        .testimonials-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .testimonials-wrapper h2 {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 2.5rem;
+            color: var(--color-texto);
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+        .testimonials-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .testi-card {
+            background: #FFFFFF;
+            padding: 2rem 2rem 2.5rem;
+            flex: 1 1 280px;
+            border-radius: 32px;
+            box-shadow: 0 16px 24px -8px rgba(0,0,0,0.1);
+            transition: 0.15s;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .testi-card:hover, .testi-card:focus-within {
+            border-color: var(--color-primario);
+            transform: translateY(-4px);
+        }
+        .testimonial-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 1.2rem;
+            border: 3px solid var(--color-primario);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .testimonial-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .testi-card h4 {
+            color: var(--color-primario);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .testi-card p {
+            color: var(--color-texto);
+            font-style: italic;
+            line-height: 1.6;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .footer {
+            background-color: var(--color-primario);
+            color: #000000;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-top h2 {
+            margin: 0;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #000000;
+        }
+        .boton-footer {
+            background-color: #e6e6e6;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+            display: inline-block;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .boton-footer:hover, .boton-footer:focus {
+            background-color: #d0d0d0;
+            border-color: var(--color-secundario);
+            outline: none;
+        }
+        .footer hr {
+            margin: 30px 0;
+            border: 0;
+            height: 1px;
+            background-color: #e0a0a0;
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-izquierda p {
+            margin: 0;
+            font-weight: 500;
+        }
+        .redes {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            font-size: 1.125rem;
+        }
+        .redes a {
+            color: #cfcfcf;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 0.25rem;
+        }
+        .redes a:hover, .redes a:focus {
+            color: #FFFFFF;
+            outline: none;
+        }
+        .footer-derecha p {
+            margin: 6px 0;
+        }
+        .footer-derecha strong {
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            nav {
+                gap: 1.5rem;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-collage {
+                min-width: 100%;
+            }
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .redes {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <header role="banner">
+        <div class="dropdown-idiomas">
+            <button class="btn-idioma" id="btnIdioma" aria-label="Seleccionar idioma">
+                <span id="idiomaActual">🌐 Español</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-contenido">
+                <a href="#" onclick="cambiarIdioma('es'); return false;">🇪🇸 Español</a>
+                <a href="#" onclick="cambiarIdioma('en'); return false;">🇬🇧 English</a>
+                <a href="#" onclick="cambiarIdioma('fr'); return false;">🇫🇷 Français</a>
+            </div>
+        </div>
+
+        <nav role="navigation" aria-label="Menú principal">
+            <a href="#como-funciona" id="menuComoFunciona">Como Funciona</a>
+            <a href="#sobre-nosotros" id="menuSobreNosotros">Sobre Nosotros</a>
+            <a href="#contacto" id="menuContacto">Contacto</a>
+        </nav>
+
+        <a href="lista.html" class="boton-explorar" id="botonExplorar" aria-label="Explorar lista de monumentos">Explora los monumentos</a>
+    </header>
+
+    <main id="main-content" role="main">
+        <div class="wrapper">
+            <section class="hero-section" aria-labelledby="hero-title">
+                <div class="hero-text">
+                    <h1 id="hero-title">Descubre los <br>monumentos de España</h1>
+                    <div id="mensajeDinamico" class="mensaje-dinamico"></div>
+                    <p id="descripcionHero">Entérate de los patrimonios históricos y arquitectónicos de España para estar listo en tu próximo viaje.</p>
+                    <a href="lista.html" class="btn-primary" id="btnExplorar">Explóralo aquí</a>
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider-imagenes" id="sliderImagenes">
+                        <div class="slide"><img src="monumento1.jpg" alt="Vista panorámica de la Alhambra de Granada"></div>
+                        <div class="slide"><img src="monumento2.jpg" alt="Interior de la Mezquita-Catedral de Córdoba"></div>
+                        <div class="slide"><img src="monumento3.jpg" alt="Fachada de la Sagrada Familia en Barcelona"></div>
+                        <div class="slide"><img src="monumento4.jpg" alt="Acueducto romano de Segovia"></div>
+                        <div class="slide"><img src="monumento5.jpg" alt="Catedral de Santiago de Compostela"></div>
+                    </div>
+                    <button class="slider-btn prev" onclick="cambiarSlide(-1)">❮</button>
+                    <button class="slider-btn next" onclick="cambiarSlide(1)">❯</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="steps-section" aria-labelledby="steps-title">
+            <div class="steps-container">
+                <h2 id="stepsTitle">⚡ Tu ruta paso a paso para conocer el monumento deseado</h2>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-image">
+                            <img src="icono1.jpg" alt="Icono representativo de la Alhambra - La Esencia">
+                        </div>
+                        <div class="step-content">
+                            <h3 id="step1Titulo">La Esencia</h3>
+                            <p id="step1Texto">Descubre la imagen icónica y los datos fundamentales que definen este lugar. Ubicación, creadores e identidad única de un patrimonio que resiste el tiempo.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="step-card">
+                        <div class="step-image">
+                            <img src="icono2.jpg" alt="Icono representativo de la Catedral de Santiago - La Historia">
+                        </div>
+                        <div class="step-content">
+                            <h3 id="step2Titulo">La Historia</h3>
+                            <p id="step2Texto">El propósito de su creación, el diseño simbólico y el viaje a través de los siglos. Cronología viva que cuenta su evolución hasta hoy.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="step-card">
+                        <div class="step-image">
+                            <img src="icono3.jpg" alt="Icono representativo de la Mezquita de Córdoba - Detalles sorprendentes">
+                        </div>
+                        <div class="step-content">
+                            <h3 id="step3Titulo">Detalles sorprendentes</h3>
+                            <p id="step3Texto">Más allá de los datos oficiales: anécdotas, símbolos ocultos y curiosidades que no encuentras en guías tradicionales. La historia con alma.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrapper">
+            <section class="spain-showcase" aria-labelledby="spain-title">
+                <h2 id="spainTitle">España monumental</h2>
+                
+                <div class="spain-block">
+                    <div class="spain-block-text">
+                        <p id="spainText1"><strong>España</strong> es un país donde la historia se levanta en piedra, luz y color. Sus monumentos son testigos vivos de un pasado rico y superpuesto, que narran épocas de esplendor, fe y convivencia. En el sur, la herencia andalusí brilla en dos joyas: la Alhambra de Granada, palacio-fortaleza de jardines y agua, y la Mezquita-Catedral de Córdoba, bosque de columnas que simboliza el diálogo entre culturas.</p>
+                    </div>
+                    <div class="spain-block-image">
+                        <img src="des1.png" alt="Vista de la Alhambra de Granada con sus torres y jardines">
+                    </div>
+                </div>
+
+                <div class="spain-block reverse">
+                    <div class="spain-block-text">
+                        <p id="spainText2">El centro guarda el peso imperial. En Madrid, el Monasterio de El Escorial impone su severa geometría; en Toledo, el Alcázar corona la ciudad. El norte culmina en la Catedral de Santiago, meta del Camino, con su Pórtico de la Gloria. Pero España también es arte audaz: la Sagrada Familia de Gaudí, sueño de piedra, y el Museo Guggenheim de Bilbao, curvas de titanio. Desde el Acueducto de Segovia hasta castillos como Oliete, cada rincón guarda una pieza de este mosaico.</p>
+                    </div>
+                    <div class="spain-block-image">
+                        <img src="des2.png" alt="Fachada de la Sagrada Familia en Barcelona con detalles modernistas">
+                    </div>
+                </div>
+
+                <div class="callout-red" id="calloutTexto">
+                    ✨ Empieza a conocer España desde aquí para tu viaje ✨
+                </div>
+
+                <div class="image-gallery-2" role="group" aria-label="Galería adicional">
+                    <div class="gallery-item">
+                        <img src="des3.jpg" alt="Bandera de España ondeando al viento">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="des4.jpg" alt="Mapa esquemático de España con principales monumentos" class="imagen-completa">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="testimonials-section" aria-labelledby="testimonials-title">
+            <div class="testimonials-wrapper">
+                <h2 id="testimonialsTitle">🗣️ Que dicen nuestros usuarios</h2>
+                <div class="testimonials-grid">
+                    <article class="testi-card">
+                        <div class="testimonial-photo">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de perfil de Dario Calatrava">
+                        </div>
+                        <h4>Dario Calatrava</h4>
+                        <p id="testimonio1">“El contenido logra un equilibrio excelente entre brevedad y profundidad. Síntesis muy acertada y útil para una visión general bien estructurada.”</p>
+                    </article>
+                    <article class="testi-card">
+                        <div class="testimonial-photo">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Foto de perfil de Santiago Peñaloza">
+                        </div>
+                        <h4>Santiago Peñaloza</h4>
+                        <p id="testimonio2">“Tono descriptivo y evocador, más allá de lo informativo. Inspirador y memorable, invita a la imaginación y al interés por visitantes.”</p>
+                    </article>
+                    <article class="testi-card">
+                        <div class="testimonial-photo">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Foto de perfil de Mateo Cárdenas">
+                        </div>
+                        <h4>Mateo Cárdenas</h4>
+                        <p id="testimonio3">“Estructura clara que recorre herencias históricas y las mezcla con modernidad. Conclusión que resume la esencia del conjunto.”</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-top">
+            <h2 id="footerTitulo">¿Estas listo para conocer los monumentos españoles?</h2>
+            <a href="lista.html" class="boton-footer" id="footerBoton">Explora los Monumentos</a>
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+            <div class="footer-izquierda">
+                <p id="footerNombre">Monumentos de España</p>
+                <div class="redes" role="group" aria-label="Redes sociales">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-derecha">
+                <p><strong id="footerTema">Tema</strong></p>
+                <p id="footerContacto">Contacto</p>
+                <p id="footerSobre">Sobre Nosotros</p>
+                <p id="footerOpinion">Danos tu opinión</p>
+                <p id="footerComo">Como Funciona</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let autoInterval;
+
+        function mostrarSlide(index) {
+            if (index >= totalSlides) slideIndex = 0;
+            if (index < 0) slideIndex = totalSlides - 1;
+            const slider = document.getElementById('sliderImagenes');
+            slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        function cambiarSlide(direccion) {
+            slideIndex += direccion;
+            mostrarSlide(slideIndex);
+            reiniciarAutoSlide();
+        }
+
+        function iniciarAutoSlide() {
+            autoInterval = setInterval(() => {
+                slideIndex++;
+                mostrarSlide(slideIndex);
+            }, 3000);
+        }
+
+        function reiniciarAutoSlide() {
+            clearInterval(autoInterval);
+            iniciarAutoSlide();
+        }
+
+        mostrarSlide(0);
+        iniciarAutoSlide();
+
+        const traducciones = {
+            es: {
+                idioma: '🌐 Español',
+                menuComo: 'Como Funciona',
+                menuSobre: 'Sobre Nosotros',
+                menuContacto: 'Contacto',
+                botonExplorar: 'Explora los monumentos',
+                heroTitulo: 'Descubre los <br>monumentos de España',
+                heroDesc: 'Entérate de los patrimonios históricos y arquitectónicos de España para estar listo en tu próximo viaje.',
+                btnExplorar: 'Explóralo aquí',
+                stepsTitulo: '⚡ Tu ruta paso a paso para conocer el monumento deseado',
+                step1Tit: 'La Esencia',
+                step1Text: 'Descubre la imagen icónica y los datos fundamentales que definen este lugar. Ubicación, creadores e identidad única de un patrimonio que resiste el tiempo.',
+                step2Tit: 'La Historia',
+                step2Text: 'El propósito de su creación, el diseño simbólico y el viaje a través de los siglos. Cronología viva que cuenta su evolución hasta hoy.',
+                step3Tit: 'Detalles sorprendentes',
+                step3Text: 'Más allá de los datos oficiales: anécdotas, símbolos ocultos y curiosidades que no encuentras en guías tradicionales. La historia con alma.',
+                spainTitulo: 'España monumental',
+                spainText1: '<strong>España</strong> es un país donde la historia se levanta en piedra, luz y color. Sus monumentos son testigos vivos de un pasado rico y superpuesto, que narran épocas de esplendor, fe y convivencia. En el sur, la herencia andalusí brilla en dos joyas: la Alhambra de Granada, palacio-fortaleza de jardines y agua, y la Mezquita-Catedral de Córdoba, bosque de columnas que simboliza el diálogo entre culturas.',
+                spainText2: 'El centro guarda el peso imperial. En Madrid, el Monasterio de El Escorial impone su severa geometría; en Toledo, el Alcázar corona la ciudad. El norte culmina en la Catedral de Santiago, meta del Camino, con su Pórtico de la Gloria. Pero España también es arte audaz: la Sagrada Familia de Gaudí, sueño de piedra, y el Museo Guggenheim de Bilbao, curvas de titanio. Desde el Acueducto de Segovia hasta castillos como Oliete, cada rincón guarda una pieza de este mosaico.',
+                callout: '✨ Empieza a conocer España desde aquí para tu viaje ✨',
+                testimoniosTit: '🗣️ Que dicen nuestros usuarios',
+                testimonio1: '“El contenido logra un equilibrio excelente entre brevedad y profundidad. Síntesis muy acertada y útil para una visión general bien estructurada.”',
+                testimonio2: '“Tono descriptivo y evocador, más allá de lo informativo. Inspirador y memorable, invita a la imaginación y al interés por visitantes.”',
+                testimonio3: '“Estructura clara que recorre herencias históricas y las mezcla con modernidad. Conclusión que resume la esencia del conjunto.”',
+                footerTit: '¿Estas listo para conocer los monumentos españoles?',
+                footerBoton: 'Explora los Monumentos',
+                footerNombre: 'Monumentos de España',
+                footerTema: 'Tema',
+                footerContacto: 'Contacto',
+                footerSobre: 'Sobre Nosotros',
+                footerOpinion: 'Danos tu opinión',
+                footerComo: 'Como Funciona'
+            },
+            en: {
+                idioma: '🌐 English',
+                menuComo: 'How it Works',
+                menuSobre: 'About Us',
+                menuContacto: 'Contact',
+                botonExplorar: 'Explore monuments',
+                heroTitulo: 'Discover the <br>monuments of Spain',
+                heroDesc: 'Learn about the historical and architectural heritage of Spain to be ready for your next trip.',
+                btnExplorar: 'Explore here',
+                stepsTitulo: '⚡ Your step by step route to discover the desired monument',
+                step1Tit: 'The Essence',
+                step1Text: 'Discover the iconic image and fundamental data that define this place. Location, creators and unique identity of a heritage that withstands time.',
+                step2Tit: 'The History',
+                step2Text: 'The purpose of its creation, the symbolic design and the journey through the centuries. Living chronology that tells its evolution to this day.',
+                step3Tit: 'Surprising Details',
+                step3Text: 'Beyond official data: anecdotes, hidden symbols and curiosities not found in traditional guides. History with soul.',
+                spainTitulo: 'Monumental Spain',
+                spainText1: '<strong>Spain</strong> is a country where history rises in stone, light and color. Its monuments are living witnesses of a rich and overlapping past, telling eras of splendor, faith and coexistence. In the south, the Andalusian heritage shines in two jewels: the Alhambra of Granada, a palace-fortress of gardens and water, and the Mosque-Cathedral of Córdoba, a forest of columns that symbolizes dialogue between cultures.',
+                spainText2: 'The center holds the imperial weight. In Madrid, the Monastery of El Escorial imposes its severe geometry; in Toledo, the Alcázar crowns the city. The north culminates in the Cathedral of Santiago, goal of the Camino, with its Portico of Glory. But Spain is also bold art: Gaudí\'s Sagrada Familia, a stone dream, and the Guggenheim Museum in Bilbao, titanium curves. From the Segovia Aqueduct to castles like Oliete, every corner holds a piece of this mosaic.',
+                callout: '✨ Start discovering Spain from here for your trip ✨',
+                testimoniosTit: '🗣️ What our users say',
+                testimonio1: '“The content achieves an excellent balance between brevity and depth. Very accurate synthesis useful for a well-structured overview.”',
+                testimonio2: '“Descriptive and evocative tone, beyond informative. Inspiring and memorable, invites imagination and interest from visitors.”',
+                testimonio3: '“Clear structure that covers historical heritage and mixes it with modernity. Conclusion that summarizes the essence of the whole.”',
+                footerTit: 'Are you ready to discover Spanish monuments?',
+                footerBoton: 'Explore the Monuments',
+                footerNombre: 'Monuments of Spain',
+                footerTema: 'Theme',
+                footerContacto: 'Contact',
+                footerSobre: 'About Us',
+                footerOpinion: 'Give us your opinion',
+                footerComo: 'How it Works'
+            },
+            fr: {
+                idioma: '🌐 Français',
+                menuComo: 'Comment ça marche',
+                menuSobre: 'À propos de nous',
+                menuContacto: 'Contact',
+                botonExplorar: 'Explorer les monuments',
+                heroTitulo: 'Découvrez les <br>monuments d\'Espagne',
+                heroDesc: 'Découvrez le patrimoine historique et architectural de l\'Espagne pour être prêt pour votre prochain voyage.',
+                btnExplorar: 'Explorer ici',
+                stepsTitulo: '⚡ Votre itinéraire pas à pas pour découvrir le monument souhaité',
+                step1Tit: 'L\'Essence',
+                step1Text: 'Découvrez l\'image emblématique et les données fondamentales qui définissent ce lieu. Emplacement, créateurs et identité unique d\'un patrimoine qui résiste au temps.',
+                step2Tit: 'L\'Histoire',
+                step2Text: 'Le but de sa création, la conception symbolique et le voyage à travers les siècles. Chronologie vivante qui raconte son évolution jusqu\'à aujourd\'hui.',
+                step3Tit: 'Détails surprenants',
+                step3Text: 'Au-delà des données officielles : anecdotes, symboles cachés et curiosités introuvables dans les guides traditionnels. L\'histoire avec âme.',
+                spainTitulo: 'Espagne monumentale',
+                spainText1: '<strong>L\'Espagne</strong> est un pays où l\'histoire se dresse dans la pierre, la lumière et la couleur. Ses monuments sont des témoins vivants d\'un passé riche et superposé, racontant des époques de splendeur, de foi et de coexistence. Dans le sud, l\'héritage andalou brille dans deux joyaux : l\'Alhambra de Grenade, palais-forteresse de jardins et d\'eau, et la Mosquée-Cathédrale de Cordoue, forêt de colonnes qui symbolise le dialogue entre les cultures.',
+                spainText2: 'Le centre garde le poids impérial. À Madrid, le monastère de l\'Escorial impose sa géométrie sévère; à Tolède, l\'Alcazar couronne la ville. Le nord culmine avec la Cathédrale de Saint-Jacques, but du Chemin, avec son Portique de la Gloire. Mais l\'Espagne est aussi un art audacieux : la Sagrada Familia de Gaudí, rêve de pierre, et le Musée Guggenheim de Bilbao, courbes de titane. De l\'Aqueduc de Ségovie aux châteaux comme Oliete, chaque coin garde une pièce de cette mosaïque.',
+                callout: '✨ Commencez à découvrir l\'Espagne dès ici pour votre voyage ✨',
+                testimoniosTit: '🗣️ Ce que disent nos utilisateurs',
+                testimonio1: '“Le contenu atteint un excellent équilibre entre brièveté et profondeur. Synthèse très juste et utile pour une vue d\'ensemble bien structurée.”',
+                testimonio2: '“Ton descriptif et évocateur, au-delà de l\'informatif. Inspirant et mémorable, invite à l\'imagination et à l\'intérêt des visiteurs.”',
+                testimonio3: '“Structure claire qui parcourt les héritages historiques et les mélange avec la modernité. Conclusion qui résume l\'essence de l\'ensemble.”',
+                footerTit: 'Êtes-vous prêt à découvrir les monuments espagnols?',
+                footerBoton: 'Explorer les Monuments',
+                footerNombre: 'Monuments d\'Espagne',
+                footerTema: 'Thème',
+                footerContacto: 'Contact',
+                footerSobre: 'À propos de nous',
+                footerOpinion: 'Donnez votre avis',
+                footerComo: 'Comment ça marche'
+            }
+        };
+
+        let idiomaActual = 'es';
+
+        function actualizarMensajePorHora() {
+            const hora = new Date().getHours();
+            let saludo = '';
+            if (hora >= 6 && hora < 12) saludo = '🌞 Buenos días';
+            else if (hora >= 12 && hora < 19) saludo = '🌤️ Buenas tardes';
+            else saludo = '🌙 Buenas noches';
+
+            const mensajes = {
+                es: `${saludo}! ¿Cuál de estos monumentos visitarás hoy?`,
+                en: `${saludo.replace('🌞 Buenos días', '🌞 Good morning').replace('🌤️ Buenas tardes', '🌤️ Good afternoon').replace('🌙 Buenas noches', '🌙 Good evening')}! Which of these monuments will you visit today?`,
+                fr: `${saludo.replace('🌞 Buenos días', '🌞 Bonjour').replace('🌤️ Buenas tardes', '🌤️ Bon après-midi').replace('🌙 Buenas noches', '🌙 Bonne soirée')}! Quel monument visiterez-vous aujourd'hui?`
+            };
+            
+            document.getElementById('mensajeDinamico').innerHTML = mensajes[idiomaActual] || mensajes.es;
+        }
+
+        function cambiarIdioma(idioma) {
+            idiomaActual = idioma;
+            const t = traducciones[idioma];
+            
+            document.getElementById('idiomaActual').innerHTML = t.idioma;
+            document.getElementById('menuComoFunciona').innerText = t.menuComo;
+            document.getElementById('menuSobreNosotros').innerText = t.menuSobre;
+            document.getElementById('menuContacto').innerText = t.menuContacto;
+            document.getElementById('botonExplorar').innerText = t.botonExplorar;
+            document.getElementById('hero-title').innerHTML = t.heroTitulo;
+            document.getElementById('descripcionHero').innerText = t.heroDesc;
+            document.getElementById('btnExplorar').innerText = t.btnExplorar;
+            document.getElementById('stepsTitle').innerHTML = t.stepsTitulo;
+            document.getElementById('step1Titulo').innerText = t.step1Tit;
+            document.getElementById('step1Texto').innerText = t.step1Text;
+            document.getElementById('step2Titulo').innerText = t.step2Tit;
+            document.getElementById('step2Texto').innerText = t.step2Text;
+            document.getElementById('step3Titulo').innerText = t.step3Tit;
+            document.getElementById('step3Texto').innerText = t.step3Text;
+            document.getElementById('spainTitle').innerText = t.spainTitulo;
+            document.getElementById('spainText1').innerHTML = t.spainText1;
+            document.getElementById('spainText2').innerHTML = t.spainText2;
+            document.getElementById('calloutTexto').innerHTML = t.callout;
+            document.getElementById('testimonialsTitle').innerHTML = t.testimoniosTit;
+            document.getElementById('testimonio1').innerText = t.testimonio1;
+            document.getElementById('testimonio2').innerText = t.testimonio2;
+            document.getElementById('testimonio3').innerText = t.testimonio3;
+            document.getElementById('footerTitulo').innerText = t.footerTit;
+            document.getElementById('footerBoton').innerText = t.footerBoton;
+            document.getElementById('footerNombre').innerText = t.footerNombre;
+            document.getElementById('footerTema').innerText = t.footerTema;
+            document.getElementById('footerContacto').innerText = t.footerContacto;
+            document.getElementById('footerSobre').innerText = t.footerSobre;
+            document.getElementById('footerOpinion').innerText = t.footerOpinion;
+            document.getElementById('footerComo').innerText = t.footerComo;
+            
+            actualizarMensajePorHora();
+        }
+
+        actualizarMensajePorHora();
+    </script>
+</body>
+</html>

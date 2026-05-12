@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monumentos Españoles - Lista completa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --color-primario: #AA151B; --color-secundario: #F1BF00; --color-texto: #000000; --color-fondo: #FFFFFF; }
+        body { font-family: Arial, sans-serif; background-color: var(--color-fondo); color: var(--color-texto); line-height: 1.6; font-size: 1rem; }
+        .skip-link { position: absolute; top: -40px; left: 0; background: var(--color-primario); color: white; padding: 8px; z-index: 100; text-decoration: none; border-radius: 0 0 5px 0; }
+        .skip-link:focus { top: 0; }
+        header { background-color: var(--color-primario); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        
+        .dropdown-idiomas { position: relative; display: inline-block; }
+        .btn-idioma { background-color: var(--color-secundario); border: 2px solid transparent; padding: 0.5rem 1rem; border-radius: 6px; font-weight: bold; cursor: pointer; color: #000000; transition: all 0.3s ease; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+        .btn-idioma i { font-size: 0.8rem; }
+        .btn-idioma:hover, .btn-idioma:focus { background-color: #d9a800; border-color: #000000; }
+        .dropdown-contenido { display: none; position: absolute; background-color: var(--color-secundario); min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1; border-radius: 6px; margin-top: 5px; }
+        .dropdown-contenido a { color: black; padding: 12px 16px; text-decoration: none; display: block; font-weight: bold; border-radius: 6px; }
+        .dropdown-contenido a:hover { background-color: #d9a800; }
+        .dropdown-idiomas:hover .dropdown-contenido { display: block; }
+        
+        nav { display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center; }
+        nav a { text-decoration: none; color: var(--color-texto); font-weight: 500; padding: 0.25rem 0; border-bottom: 2px solid transparent; transition: border-color 0.3s ease; }
+        nav a:hover, nav a:focus { border-bottom-color: #000000; outline: none; }
+        .boton-explorar { background-color: #000000; color: #FFFFFF; padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 2px solid transparent; transition: all 0.3s ease; }
+        .boton-explorar:hover, .boton-explorar:focus { background-color: #333333; border-color: var(--color-secundario); outline: none; }
+        .container { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; }
+        h1 { font-size: clamp(2rem, 5vw, 2.625rem); color: var(--color-primario); margin-bottom: 1rem; }
+        .mensaje-lista { background-color: var(--color-secundario); padding: 0.8rem; border-radius: 8px; margin-bottom: 2rem; font-weight: bold; text-align: center; }
+        .monumentos-lista { display: flex; flex-direction: column; gap: 1.5rem; }
+        .fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.875rem; }
+        .monumento-card { background-color: #f9f9f9; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .monumento-card:hover, .monumento-card:focus-within { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(170,21,27,0.3); }
+        .monumento-imagen { width: 100%; height: 200px; overflow: hidden; border: 3px solid #000000; }
+        .monumento-imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; display: block; }
+        .monumento-card:hover .monumento-imagen img { transform: scale(1.05); }
+        .monumento-nombre { padding: 1rem; font-size: 1.125rem; font-weight: bold; text-align: center; }
+        .monumento-link { color: var(--color-primario); text-decoration: none; display: inline-block; padding: 0.25rem; }
+        .monumento-link:hover, .monumento-link:focus { text-decoration: underline; outline: 2px solid var(--color-secundario); outline-offset: 2px; }
+        .paginacion { margin-top: 3rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+        .paginacion a { display: inline-block; padding: 0.5rem 1rem; color: var(--color-primario); text-decoration: none; border: 1px solid var(--color-primario); border-radius: 4px; transition: all 0.3s ease; min-width: 2.5rem; text-align: center; }
+        .paginacion a:hover, .paginacion a:focus { background-color: var(--color-primario); color: #FFFFFF; }
+        .paginacion .activo { background-color: var(--color-primario); color: #FFFFFF; }
+        hr { margin: 2.5rem 0 1.5rem; border: 1px solid #ddd; }
+        .footer { background-color: var(--color-primario); color: #000000; padding: 2.5rem; margin-top: 2rem; }
+        .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-top h2 { margin: 0; font-size: clamp(1.2rem, 4vw, 1.8rem); color: #000000; }
+        .boton-footer { background-color: #e6e6e6; padding: 0.75rem 1.25rem; border-radius: 6px; text-decoration: none; color: #000000; font-weight: bold; display: inline-block; border: 2px solid transparent; transition: all 0.3s ease; }
+        .boton-footer:hover, .boton-footer:focus { background-color: #d0d0d0; border-color: var(--color-secundario); outline: none; }
+        .footer hr { margin: 30px 0; border: 0; height: 1px; background-color: #e0a0a0; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px; }
+        .footer-izquierda p { margin: 0; font-weight: 500; }
+        .redes { margin-top: 15px; display: flex; gap: 15px; font-size: 1.125rem; }
+        .redes a { color: #cfcfcf; text-decoration: none; transition: color 0.3s ease; padding: 0.25rem; }
+        .redes a:hover, .redes a:focus { color: #FFFFFF; outline: none; }
+        .footer-derecha p { margin: 6px 0; }
+        .footer-derecha strong { font-size: 0.875rem; font-weight: bold; }
+        @media (max-width: 768px) { .fila { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+        @media (max-width: 700px) { header { flex-direction: column; text-align: center; } nav { gap: 1.5rem; } .fila { grid-template-columns: 1fr; } .footer-top { flex-direction: column; text-align: center; } .footer-bottom { flex-direction: column; align-items: center; text-align: center; } .redes { justify-content: center; } }
+    </style>
+</head>
+<body>
+    <a href="#main-content-lista" class="skip-link">Saltar al contenido principal</a>
+
+    <header role="banner">
+        <div class="dropdown-idiomas">
+            <button class="btn-idioma" id="btnIdioma" aria-label="Seleccionar idioma">
+                <span id="idiomaActual">🌐 Español</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-contenido">
+                <a href="#" onclick="cambiarIdiomaLista('es'); return false;">🇪🇸 Español</a>
+                <a href="#" onclick="cambiarIdiomaLista('en'); return false;">🇬🇧 English</a>
+                <a href="#" onclick="cambiarIdiomaLista('fr'); return false;">🇫🇷 Français</a>
+            </div>
+        </div>
+
+        <nav role="navigation" aria-label="Menú principal">
+            <a href="portada.html" id="menuComo">Como Funciona</a>
+            <a href="portada.html" id="menuSobre">Sobre Nosotros</a>
+            <a href="portada.html" id="menuContacto">Contacto</a>
+        </nav>
+
+        <a href="lista.html" class="boton-explorar" id="botonExplorar" aria-label="Explorar lista de monumentos" aria-current="page">Explora los monumentos</a>
+    </header>
+
+    <main id="main-content-lista" role="main">
+        <div class="container">
+            <h1 id="tituloLista">Monumentos Españoles</h1>
+            <div id="mensajeLista" class="mensaje-lista"></div>
+            
+            <div class="monumentos-lista">
+                <div class="fila">
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov1.jpg" alt="Sagrada Familia"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Sagrada Familia (Barcelona)</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov2.jpg" alt="Alhambra"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">La Alhambra (Granada)</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov3.jpg" alt="Palacio Real"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Palacio Real (Madrid)</a></div></article>
+                </div>
+                <div class="fila">
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov4.jpg" alt="Acueducto"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Acueducto de Segovia</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov5.jpg" alt="Catedral Sevilla"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Catedral de Sevilla</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov6.jpg" alt="Plaza España"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Plaza de España (Sevilla)</a></div></article>
+                </div>
+                <div class="fila">
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov7.jpg" alt="Catedral Burgos"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Catedral de Burgos</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov8.jpg" alt="Alcázar"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Alcázar de Segovia</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov9.jpg" alt="Mezquita"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Mezquita-Catedral (Córdoba)</a></div></article>
+                </div>
+                <div class="fila">
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov10.jpg" alt="Catedral León"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Catedral de León</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov11.jpg" alt="Basílica Pilar"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Basílica del Pilar (Zaragoza)</a></div></article>
+                    <article class="monumento-card"><div class="monumento-imagen"><img src="mov12.jpg" alt="Ciudad Artes"></div><div class="monumento-nombre"><a href="descripcion de un monumento.html" class="monumento-link">Ciudad de las Artes (Valencia)</a></div></article>
+                </div>
+            </div>
+            <hr>
+            <nav class="paginacion"><a href="#">Primera</a><a href="#">Anterior</a><a href="#" class="activo">1</a><a href="#">2</a><a href="#">3</a><a href="#">Siguiente</a><a href="#">Última</a></nav>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top"><h2 id="footerTitulo">¿Estas listo para conocer los monumentos españoles?</h2><a href="lista.html" class="boton-footer" id="footerBoton">Explora los Monumentos</a></div>
+        <hr>
+        <div class="footer-bottom"><div class="footer-izquierda"><p id="footerNombre">Monumentos de España</p><div class="redes"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div><div class="footer-derecha"><p><strong id="footerTema">Tema</strong></p><p id="footerContacto">Contacto</p><p id="footerSobre">Sobre Nosotros</p><p id="footerOpinion">Danos tu opinión</p><p id="footerComo">Como Funciona</p></div></div>
+    </footer>
+
+    <script>
+        let idiomaActualLista = 'es';
+        
+        function actualizarMensajeLista() {
+            const hora = new Date().getHours();
+            let saludo = '';
+            if (hora >= 6 && hora < 12) saludo = '🌞 Buenos días';
+            else if (hora >= 12 && hora < 19) saludo = '🌤️ Buenas tardes';
+            else saludo = '🌙 Buenas noches';
+            const total = document.querySelectorAll('.monumento-card').length;
+            
+            const mensajes = {
+                es: `${saludo}! 12 joyas arquitectónicas. ¿Por cuál empiezas tu ruta?`,
+                en: `${saludo.replace('🌞 Buenos días', '🌞 Good morning').replace('🌤️ Buenas tardes', '🌤️ Good afternoon').replace('🌙 Buenas noches', '🌙 Good evening')}! 12 architectural gems. Which one starts your route?`,
+                fr: `${saludo.replace('🌞 Buenos días', '🌞 Bonjour').replace('🌤️ Buenas tardes', '🌤️ Bon après-midi').replace('🌙 Buenas noches', '🌙 Bonne soirée')}! 12 joyaux architecturaux. Par lequel commencez-vous?`
+            };
+            document.getElementById('mensajeLista').innerHTML = mensajes[idiomaActualLista] || mensajes.es;
+        }
+        
+        const traduccionesLista = {
+            es: { idioma: '🌐 Español', menuComo: 'Como Funciona', menuSobre: 'Sobre Nosotros', menuContacto: 'Contacto', botonExplorar: 'Explora los monumentos', titulo: 'Monumentos Españoles', footerTit: '¿Estas listo para conocer los monumentos españoles?', footerBoton: 'Explora los Monumentos', footerNombre: 'Monumentos de España', footerTema: 'Tema', footerContacto: 'Contacto', footerSobre: 'Sobre Nosotros', footerOpinion: 'Danos tu opinión', footerComo: 'Como Funciona' },
+            en: { idioma: '🌐 English', menuComo: 'How it Works', menuSobre: 'About Us', menuContacto: 'Contact', botonExplorar: 'Explore monuments', titulo: 'Spanish Monuments', footerTit: 'Are you ready to discover Spanish monuments?', footerBoton: 'Explore the Monuments', footerNombre: 'Monuments of Spain', footerTema: 'Theme', footerContacto: 'Contact', footerSobre: 'About Us', footerOpinion: 'Give us your opinion', footerComo: 'How it Works' },
+            fr: { idioma: '🌐 Français', menuComo: 'Comment ça marche', menuSobre: 'À propos de nous', menuContacto: 'Contact', botonExplorar: 'Explorer les monuments', titulo: 'Monuments Espagnols', footerTit: 'Êtes-vous prêt à découvrir les monuments espagnols?', footerBoton: 'Explorer les Monuments', footerNombre: 'Monuments d\'Espagne', footerTema: 'Thème', footerContacto: 'Contact', footerSobre: 'À propos de nous', footerOpinion: 'Donnez votre avis', footerComo: 'Comment ça marche' }
+        };
+        
+        function cambiarIdiomaLista(idioma) {
+            idiomaActualLista = idioma;
+            const t = traduccionesLista[idioma];
+            document.getElementById('idiomaActual').innerHTML = t.idioma;
+            document.getElementById('menuComo').innerText = t.menuComo;
+            document.getElementById('menuSobre').innerText = t.menuSobre;
+            document.getElementById('menuContacto').innerText = t.menuContacto;
+            document.getElementById('botonExplorar').innerText = t.botonExplorar;
+            document.getElementById('tituloLista').innerText = t.titulo;
+            document.getElementById('footerTitulo').innerText = t.footerTit;
+            document.getElementById('footerBoton').innerText = t.footerBoton;
+            document.getElementById('footerNombre').innerText = t.footerNombre;
+            document.getElementById('footerTema').innerText = t.footerTema;
+            document.getElementById('footerContacto').innerText = t.footerContacto;
+            document.getElementById('footerSobre').innerText = t.footerSobre;
+            document.getElementById('footerOpinion').innerText = t.footerOpinion;
+            document.getElementById('footerComo').innerText = t.footerComo;
+            actualizarMensajeLista();
+        }
+        
+        actualizarMensajeLista();
+        setInterval(actualizarMensajeLista, 60000);
+    </script>
+</body>
+</html>

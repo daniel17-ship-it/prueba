@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuente de Cibeles - Monumentos de España</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primario: #AA151B;
+            --color-secundario: #F1BF00;
+            --color-texto: #000000;
+            --color-fondo: #FFFFFF;
+            --color-gris-claro: #f0f0f0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primario);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+            border-radius: 0 0 5px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* MENÚ DESPLEGABLE DE IDIOMAS */
+        .dropdown-idiomas {
+            position: relative;
+            display: inline-block;
+        }
+        .btn-idioma {
+            background-color: var(--color-secundario);
+            border: 2px solid transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #000000;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-idioma i {
+            font-size: 0.8rem;
+        }
+        .btn-idioma:hover, .btn-idioma:focus {
+            background-color: #d9a800;
+            border-color: #000000;
+        }
+        .dropdown-contenido {
+            display: none;
+            position: absolute;
+            background-color: var(--color-secundario);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+        .dropdown-contenido a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .dropdown-contenido a:hover {
+            background-color: #d9a800;
+        }
+        .dropdown-idiomas:hover .dropdown-contenido {
+            display: block;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 500;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        nav a:hover, nav a:focus {
+            border-bottom-color: #000000;
+            outline: none;
+        }
+
+        .boton-explorar {
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .boton-explorar:hover, .boton-explorar:focus {
+            background-color: #333333;
+            border-color: var(--color-secundario);
+            outline: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: var(--color-primario);
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .mensaje-dinamico-detalle {
+            background-color: var(--color-secundario);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .datos-imagen-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .datos-monumento {
+            border: 2px solid var(--color-primario);
+            padding: 1.5rem;
+            background-color: var(--color-fondo);
+            flex: 1 1 300px;
+        }
+
+        .dato {
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .dato strong {
+            font-weight: bold;
+            color: var(--color-texto);
+            min-width: 180px;
+            display: inline-block;
+        }
+
+        /* SLIDER */
+        .imagen-lugar {
+            flex: 0 1 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 2px solid var(--color-primario);
+            background-color: var(--color-gris-claro);
+        }
+        .slider-imagenes {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            aspect-ratio: 16/9;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: 0.3s;
+            z-index: 10;
+        }
+        .slider-btn:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        .prev {
+            left: 10px;
+        }
+        .next {
+            right: 10px;
+        }
+
+        .seccion-que-es {
+            margin-bottom: 2rem;
+        }
+
+        .seccion-que-es h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--color-primario);
+            margin-bottom: 1.25rem;
+            font-weight: bold;
+        }
+
+        .seccion-que-es p {
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        .linea-tiempo-container {
+            background-color: var(--color-gris-claro);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .linea-tiempo-container h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--color-primario);
+            margin-bottom: 2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .timeline-wrapper {
+            overflow-x: auto;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-horizontal-detallada {
+            display: flex;
+            gap: 1.875rem;
+            min-width: min-content;
+            padding: 1.5rem 0;
+        }
+
+        .timeline-card {
+            flex: 0 0 300px;
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-primario);
+            border-radius: 50%;
+            border: 3px solid #FFFFFF;
+            z-index: 2;
+        }
+
+        .timeline-year-large {
+            background-color: var(--color-primario);
+            color: #FFFFFF;
+            padding: 0.9375rem;
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: bold;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            margin-bottom: 0.625rem;
+        }
+
+        .timeline-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 0.9375rem;
+        }
+
+        .seccion {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1.5rem;
+        }
+
+        .seccion h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--color-primario);
+            margin-bottom: 1.25rem;
+            font-weight: bold;
+        }
+
+        .ubicacion-fotos-wrapper {
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin: 1rem 0;
+        }
+
+        .fotos-ubicacion {
+            display: flex;
+            gap: 1rem;
+            width: fit-content;
+            min-width: 100%;
+        }
+
+        .foto-ubicacion {
+            border: 2px solid var(--color-primario);
+            background-color: var(--color-gris-claro);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .foto-ubicacion img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ubicacion-texto {
+            margin-top: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .visitantes {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-left: 5px solid var(--color-primario);
+            margin: 1rem 0;
+            font-size: 1.125rem;
+        }
+
+        .curiosidades {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+
+        .curiosidades li {
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .curiosidades li strong {
+            color: var(--color-primario);
+        }
+
+        .galeria {
+            margin-top: 1.5rem;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.3125rem;
+        }
+
+        .miniatura-item {
+            aspect-ratio: 1;
+            border: 2px solid var(--color-primario);
+            border-radius: 3px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .miniatura-item:hover, .miniatura-item:focus-within {
+            transform: scale(1.05);
+            border-color: var(--color-secundario);
+        }
+
+        .miniatura-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 3.125rem;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+            border: 4px solid #FFFFFF;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 2.5rem;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            outline: 2px solid var(--color-secundario);
+        }
+
+        .footer {
+            background-color: var(--color-primario);
+            color: #000000;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-top h2 {
+            margin: 0;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #000000;
+        }
+        .boton-footer {
+            background-color: #e6e6e6;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+            display: inline-block;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .boton-footer:hover, .boton-footer:focus {
+            background-color: #d0d0d0;
+            border-color: var(--color-secundario);
+            outline: none;
+        }
+        .footer hr {
+            margin: 30px 0;
+            border: 0;
+            height: 1px;
+            background-color: #e0a0a0;
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-izquierda p {
+            margin: 0;
+            font-weight: 500;
+        }
+        .redes {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            font-size: 1.125rem;
+        }
+        .redes a {
+            color: #cfcfcf;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 0.25rem;
+        }
+        .redes a:hover, .redes a:focus {
+            color: #FFFFFF;
+            outline: none;
+        }
+        .footer-derecha p {
+            margin: 6px 0;
+        }
+        .footer-derecha strong {
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            nav {
+                gap: 1.5rem;
+            }
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .redes {
+                justify-content: center;
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content-detalle" class="skip-link">Saltar al contenido principal</a>
+
+    <header role="banner">
+        <!-- MENÚ DESPLEGABLE DE IDIOMAS CON FLECHA -->
+        <div class="dropdown-idiomas">
+            <button class="btn-idioma" id="btnIdioma" aria-label="Seleccionar idioma">
+                <span id="idiomaActual">🌐 Español</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-contenido">
+                <a href="#" onclick="cambiarIdiomaDetalle('es'); return false;">🇪🇸 Español</a>
+                <a href="#" onclick="cambiarIdiomaDetalle('en'); return false;">🇬🇧 English</a>
+                <a href="#" onclick="cambiarIdiomaDetalle('fr'); return false;">🇫🇷 Français</a>
+            </div>
+        </div>
+
+        <nav role="navigation" aria-label="Menú principal">
+            <a href="portada.html" id="menuComo">Como Funciona</a>
+            <a href="portada.html" id="menuSobre">Sobre Nosotros</a>
+            <a href="portada.html" id="menuContacto">Contacto</a>
+        </nav>
+
+        <a href="lista.html" class="boton-explorar" id="botonExplorar" aria-label="Explorar lista de monumentos">Explora los monumentos</a>
+    </header>
+
+    <main id="main-content-detalle" role="main">
+        <div class="container">
+            <div id="mensajeDinamicoDetalle" class="mensaje-dinamico-detalle"></div>
+            
+            <h1 id="tituloMonumento">Fuente de Cibeles</h1>
+            
+            <section class="datos-imagen-container" aria-labelledby="datos-titulo">
+                <div class="datos-monumento">
+                    <h2 id="datos-titulo" class="sr-only" style="display:none;">Datos del monumento</h2>
+                    <div class="dato"><strong id="datoUbicacionLabel">Ubicación:</strong> <span id="datoUbicacion">Madrid, España</span></div>
+                    <div class="dato"><strong id="datoAnoLabel">Año de construcción:</strong> <span id="datoAno">1782 (reubicada en 1895)</span></div>
+                    <div class="dato"><strong id="datoCreadorLabel">Creador:</strong> <span id="datoCreador">Ventura Rodríguez, Francisco Gutiérrez (Cibeles), Roberto Michel (leones)</span></div>
+                    <div class="dato"><strong id="datoTipoLabel">Tipo de lugar:</strong> <span id="datoTipo">Monumento emblemático, Bien de Interés Cultural (BIC)</span></div>
+                </div>
+                
+                <!-- SLIDER -->
+                <div class="imagen-lugar">
+                    <div class="slider-imagenes" id="sliderImagenes">
+                        <div class="slide"><img src="principal.jpg" alt="Fuente de Cibeles en Madrid - vista principal"></div>
+                        <div class="slide"><img src="foto1.jpg" alt="Fuente de Cibeles vista frontal"></div>
+                        <div class="slide"><img src="foto2.jpg" alt="Plaza de Cibeles con el Palacio de Cibeles al fondo"></div>
+                        <div class="slide"><img src="foto3.jpg" alt="Detalle escultórico de la Fuente de Cibeles"></div>
+                        <div class="slide"><img src="foto4.jpg" alt="Fuente de Cibeles iluminada de noche"></div>
+                    </div>
+                    <button class="slider-btn prev" onclick="cambiarSlide(-1)">❮</button>
+                    <button class="slider-btn next" onclick="cambiarSlide(1)">❯</button>
+                </div>
+            </section>
+
+            <section class="seccion-que-es" aria-labelledby="que-es-titulo">
+                <h2 id="queEsTitulo">¿Qué es y por qué se construyó?</h2>
+                <p id="queEsTexto1">La Fuente de Cibeles es una de las fuentes monumentales más famosas de Madrid, que representa a la diosa romana de la fertilidad, Cibeles, sobre un carro tirado por leones. Se construyó como parte de un proyecto de embellecimiento urbano durante el reinado de Carlos III, conocido como "el mejor alcalde de Madrid", para adornar el Paseo del Prado y dotar a la ciudad de infraestructura pública moderna y artística.</p>
+                <p id="queEsTexto2">Esta fuente neoclásica fue diseñada por el arquitecto Ventura Rodríguez y esculpida por Francisco Gutiérrez (la diosa Cibeles) y Roberto Michel (los leones). Desde su inauguración en 1782, se ha convertido en uno de los símbolos más reconocibles de la capital española.</p>
+            </section>
+
+            <section class="linea-tiempo-container" aria-labelledby="historia-titulo">
+                <h3 id="historiaTitulo">Breve historia de la Fuente de Cibeles</h3>
+                <div class="timeline-wrapper">
+                    <div class="timeline-horizontal-detallada" role="list">
+                        <article class="timeline-card" role="listitem">
+                            <div class="timeline-year-large">1777</div>
+                            <div class="timeline-content">
+                                <h4 class="timeline-title" id="timeline1Tit">El Encargo Real</h4>
+                                <p class="timeline-description" id="timeline1Text">Carlos III ordena al arquitecto Ventura Rodríguez el diseño de la fuente. Los planos originales la conciben como una obra monumental que equilibra la estética neoclásica con la utilidad pública para Madrid.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-card" role="listitem">
+                            <div class="timeline-year-large">1782</div>
+                            <div class="timeline-content">
+                                <h4 class="timeline-title" id="timeline2Tit">Culminación Escultórica</h4>
+                                <p class="timeline-description" id="timeline2Text">Se finaliza el conjunto labrado en mármol de Montesclaros. Francisco Gutiérrez entrega la diosa y el carro, mientras que Roberto Michel esculpe los leones, destacando por su precisión anatómica y su simbolismo mitológico.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-card" role="listitem">
+                            <div class="timeline-year-large">1792</div>
+                            <div class="timeline-content">
+                                <h4 class="timeline-title" id="timeline3Tit">Inicio del Funcionamiento</h4>
+                                <p class="timeline-description" id="timeline3Text">Tras completar las canalizaciones con el viaje de agua de Atocha, la fuente comienza a verter agua oficialmente. Se convierte en un punto vital de abastecimiento para los ciudadanos y los aguadores de la villa.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-card" role="listitem">
+                            <div class="timeline-year-large">1862</div>
+                            <div class="timeline-content">
+                                <h4 class="timeline-title" id="timeline4Tit">Transición Ornamental</h4>
+                                <p class="timeline-description" id="timeline4Text">Con la expansión del agua corriente en los hogares, se retiran las figuras del oso y el grifo (el dragón) y se prohíbe el uso público del agua para consumo humano, priorizando su función estética y decorativa.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-card" role="listitem">
+                            <div class="timeline-year-large">1895</div>
+                            <div class="timeline-content">
+                                <h4 class="timeline-title" id="timeline5Tit">El Gran Traslado</h4>
+                                <p class="timeline-description" id="timeline5Text">El arquitecto López Salaberry mueve la fuente al centro de la plaza. Se eleva 3 metros sobre el suelo para evitar que quede hundida por el nuevo urbanismo y se añaden los dos amorcillos en la parte trasera del carro.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion" aria-labelledby="ubicacion-titulo">
+                <h2 id="ubicacionTitulo">Ubicación</h2>
+                <div class="ubicacion-fotos-wrapper">
+                    <div class="fotos-ubicacion">
+                        <div class="foto-ubicacion" style="width: 492px; height: 349px;">
+                            <img src="mapa1.jpg" alt="Croquis histórico de la Plaza de Cibeles">
+                        </div>
+                        <div class="foto-ubicacion" style="width: 800px; height: 494px;">
+                            <img src="mapa2.jpg" alt="Vista aérea de los alrededores de la Fuente de Cibeles">
+                        </div>
+                    </div>
+                </div>
+                <div class="ubicacion-texto">
+                    <p id="ubicacionDir"><strong>Dirección:</strong> Plaza de Cibeles, Madrid. Intersección entre Calle de Alcalá y Paseo del Prado.</p>
+                    <p id="ubicacionComo"><strong>Cómo llegar:</strong> Metro: Banco de España (Línea 2) y Cibeles (Línea 1). Autobuses: 1, 2, 5, 9, 10, 14, 15, 20, 27, 34, 37, 45, 51, 52, 53, 74, 146, 150, 202.</p>
+                </div>
+            </section>
+
+            <section class="seccion" aria-labelledby="visitantes-titulo">
+                <h2 id="visitantesTitulo">Visitantes</h2>
+                <div class="visitantes">
+                    <p id="visitantesTexto1">La plaza donde se ubica es atravesada o visitada por millones de personas al año, siendo uno de los puntos más fotografiados y transitados de Madrid. No se cobra acceso, al ser un monumento urbano.</p>
+                    <p id="visitantesTexto2"><strong>Visitantes anuales:</strong> Más de 5 millones de personas (estimado)</p>
+                    <p id="visitantesTexto3"><strong>Mejor época para visitar:</strong> Primavera y otoño, cuando el clima es más agradable.</p>
+                </div>
+            </section>
+
+            <section class="seccion" aria-labelledby="curiosidades-titulo">
+                <h2 id="curiosidadesTitulo">Curiosidades</h2>
+                <ol class="curiosidades" id="curiosidadesLista">
+                    <li><strong>Leones con nombre:</strong> Los leones que tiran del carro se llaman Hipónemes y Atalanta, basados en un mito griego.</li>
+                    <li><strong>Fuente 'multiusos':</strong> Originalmente tenía dos caños: uno para aguadores oficiales y otro para el público. Hoy, su agua no es potable.</li>
+                    <li><strong>Centro de celebraciones:</strong> Es el punto donde el Real Madrid festeja sus títulos.</li>
+                    <li><strong>Cambio de ubicación:</strong> No siempre estuvo en el centro de la plaza.</li>
+                    <li><strong>Réplicas:</strong> Existe una réplica exacta en la Ciudad de México.</li>
+                </ol>
+            </section>
+
+            <section class="seccion" aria-labelledby="fotos-titulo">
+                <h2 id="fotosTitulo">Fotos</h2>
+                <div class="galeria">
+                    <div class="galeria-grid" role="group" aria-label="Galería de imágenes">
+                        <div class="miniatura-item" onclick="abrirModal('principal.jpg')" role="button" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' ') abrirModal('principal.jpg')" aria-label="Ampliar imagen principal">
+                            <img src="principal.jpg" alt="Fuente de Cibeles vista principal">
+                        </div>
+                        <div class="miniatura-item" onclick="abrirModal('foto1.jpg')" role="button" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' ') abrirModal('foto1.jpg')" aria-label="Ampliar imagen de la Fuente de Cibeles">
+                            <img src="foto1.jpg" alt="Fuente de Cibeles">
+                        </div>
+                        <div class="miniatura-item" onclick="abrirModal('foto2.jpg')" role="button" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' ') abrirModal('foto2.jpg')" aria-label="Ampliar imagen de Plaza de Cibeles con el Palacio">
+                            <img src="foto2.jpg" alt="Plaza de Cibeles con el Palacio">
+                        </div>
+                        <div class="miniatura-item" onclick="abrirModal('foto3.jpg')" role="button" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' ') abrirModal('foto3.jpg')" aria-label="Ampliar imagen de Detalle de la Fuente">
+                            <img src="foto3.jpg" alt="Detalle de la Fuente">
+                        </div>
+                        <div class="miniatura-item" onclick="abrirModal('foto4.jpg')" role="button" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' ') abrirModal('foto4.jpg')" aria-label="Ampliar imagen de Fuente de Cibeles de noche">
+                            <img src="foto4.jpg" alt="Fuente de Cibeles de noche">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-top">
+            <h2 id="footerTitulo">¿Estas listo para conocer los monumentos españoles?</h2>
+            <a href="lista.html" class="boton-footer" id="footerBoton">Explora los Monumentos</a>
+        </div>
+        <hr>
+        <div class="footer-bottom">
+            <div class="footer-izquierda">
+                <p id="footerNombre">Monumentos de España</p>
+                <div class="redes" role="group" aria-label="Redes sociales">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-derecha">
+                <p><strong id="footerTema">Tema</strong></p>
+                <p id="footerContacto">Contacto</p>
+                <p id="footerSobre">Sobre Nosotros</p>
+                <p id="footerOpinion">Danos tu opinión</p>
+                <p id="footerComo">Como Funciona</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalImagen" class="modal" onclick="cerrarModal()" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+        <span class="close" onclick="cerrarModal(event)" role="button" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' ') cerrarModal(event)" aria-label="Cerrar">&times;</span>
+        <img class="modal-content" id="imagenGrande" src="" alt="Imagen ampliada">
+    </div>
+
+    <script>
+        // ========== SLIDER ==========
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let autoInterval;
+
+        function mostrarSlide(index) {
+            if (index >= totalSlides) slideIndex = 0;
+            if (index < 0) slideIndex = totalSlides - 1;
+            const slider = document.getElementById('sliderImagenes');
+            slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        function cambiarSlide(direccion) {
+            slideIndex += direccion;
+            mostrarSlide(slideIndex);
+            reiniciarAutoSlide();
+        }
+
+        function iniciarAutoSlide() {
+            autoInterval = setInterval(() => {
+                slideIndex++;
+                mostrarSlide(slideIndex);
+            }, 3000);
+        }
+
+        function reiniciarAutoSlide() {
+            clearInterval(autoInterval);
+            iniciarAutoSlide();
+        }
+
+        mostrarSlide(0);
+        iniciarAutoSlide();
+
+        // ========== MODAL LIGHTBOX ==========
+        function abrirModal(urlImagen) {
+            var modal = document.getElementById("modalImagen");
+            var imgGrande = document.getElementById("imagenGrande");
+            imgGrande.src = urlImagen;
+            modal.style.display = "block";
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function cerrarModal(event) {
+            var modal = document.getElementById("modalImagen");
+            if (event) event.stopPropagation();
+            modal.style.display = "none";
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                var modal = document.getElementById("modalImagen");
+                if (modal.style.display === "block") {
+                    modal.style.display = "none";
+                    modal.setAttribute('aria-hidden', 'true');
+                }
+            }
+        });
+
+        // ========== MENSAJE DINÁMICO POR HORA ==========
+        let idiomaActual = 'es';
+        
+        function actualizarMensajeHora() {
+            const hora = new Date().getHours();
+            let saludo = '';
+            if (hora >= 6 && hora < 12) saludo = '🌞 Buenos días';
+            else if (hora >= 12 && hora < 19) saludo = '🌤️ Buenas tardes';
+            else saludo = '🌙 Buenas noches';
+            
+            const mensajes = {
+                es: `${saludo}! Bienvenido a la Fuente de Cibeles, uno de los monumentos más emblemáticos de Madrid.`,
+                en: `${saludo.replace('🌞 Buenos días', '🌞 Good morning').replace('🌤️ Buenas tardes', '🌤️ Good afternoon').replace('🌙 Buenas noches', '🌙 Good evening')}! Welcome to the Fuente de Cibeles, one of the most emblematic monuments of Madrid.`,
+                fr: `${saludo.replace('🌞 Buenos días', '🌞 Bonjour').replace('🌤️ Buenas tardes', '🌤️ Bon après-midi').replace('🌙 Buenas noches', '🌙 Bonne soirée')}! Bienvenue à la Fuente de Cibeles, l\'un des monuments les plus emblématiques de Madrid.`
+            };
+            
+            document.getElementById('mensajeDinamicoDetalle').innerHTML = mensajes[idiomaActual] || mensajes.es;
+        }
+
+        // ========== TRADUCCIONES COMPLETAS ==========
+        const traducciones = {
+            es: {
+                idioma: '🌐 Español',
+                menuComo: 'Como Funciona', menuSobre: 'Sobre Nosotros', menuContacto: 'Contacto', botonExplorar: 'Explora los monumentos',
+                titulo: 'Fuente de Cibeles',
+                queEsTit: '¿Qué es y por qué se construyó?',
+                queEs1: 'La Fuente de Cibeles es una de las fuentes monumentales más famosas de Madrid, que representa a la diosa romana de la fertilidad, Cibeles, sobre un carro tirado por leones. Se construyó como parte de un proyecto de embellecimiento urbano durante el reinado de Carlos III, conocido como "el mejor alcalde de Madrid", para adornar el Paseo del Prado y dotar a la ciudad de infraestructura pública moderna y artística.',
+                queEs2: 'Esta fuente neoclásica fue diseñada por el arquitecto Ventura Rodríguez y esculpida por Francisco Gutiérrez (la diosa Cibeles) y Roberto Michel (los leones). Desde su inauguración en 1782, se ha convertido en uno de los símbolos más reconocibles de la capital española.',
+                historiaTit: 'Breve historia de la Fuente de Cibeles',
+                timeline1Tit: 'El Encargo Real', timeline1Text: 'Carlos III ordena al arquitecto Ventura Rodríguez el diseño de la fuente. Los planos originales la conciben como una obra monumental que equilibra la estética neoclásica con la utilidad pública para Madrid.',
+                timeline2Tit: 'Culminación Escultórica', timeline2Text: 'Se finaliza el conjunto labrado en mármol de Montesclaros. Francisco Gutiérrez entrega la diosa y el carro, mientras que Roberto Michel esculpe los leones, destacando por su precisión anatómica y su simbolismo mitológico.',
+                timeline3Tit: 'Inicio del Funcionamiento', timeline3Text: 'Tras completar las canalizaciones con el viaje de agua de Atocha, la fuente comienza a verter agua oficialmente. Se convierte en un punto vital de abastecimiento para los ciudadanos y los aguadores de la villa.',
+                timeline4Tit: 'Transición Ornamental', timeline4Text: 'Con la expansión del agua corriente en los hogares, se retiran las figuras del oso y el grifo (el dragón) y se prohíbe el uso público del agua para consumo humano, priorizando su función estética y decorativa.',
+                timeline5Tit: 'El Gran Traslado', timeline5Text: 'El arquitecto López Salaberry mueve la fuente al centro de la plaza. Se eleva 3 metros sobre el suelo para evitar que quede hundida por el nuevo urbanismo y se añaden los dos amorcillos en la parte trasera del carro.',
+                ubicacionTit: 'Ubicación', visitantesTit: 'Visitantes', curiosidadesTit: 'Curiosidades', fotosTit: 'Fotos',
+                footerTit: '¿Estas listo para conocer los monumentos españoles?', footerBoton: 'Explora los Monumentos',
+                footerNombre: 'Monumentos de España', footerTema: 'Tema', footerContacto: 'Contacto', footerSobre: 'Sobre Nosotros', footerOpinion: 'Danos tu opinión', footerComo: 'Como Funciona'
+            },
+            en: {
+                idioma: '🌐 English',
+                menuComo: 'How it Works', menuSobre: 'About Us', menuContacto: 'Contact', botonExplorar: 'Explore monuments',
+                titulo: 'Fuente de Cibeles',
+                queEsTit: 'What is it and why was it built?',
+                queEs1: 'The Fuente de Cibeles is one of the most famous monumental fountains in Madrid, representing the Roman goddess of fertility, Cybele, on a chariot pulled by lions. It was built as part of an urban beautification project during the reign of Carlos III, known as "the best mayor of Madrid", to adorn the Paseo del Prado and provide the city with modern and artistic public infrastructure.',
+                queEs2: 'This neoclassical fountain was designed by architect Ventura Rodríguez and sculpted by Francisco Gutiérrez (the goddess Cybele) and Roberto Michel (the lions). Since its inauguration in 1782, it has become one of the most recognizable symbols of the Spanish capital.',
+                historiaTit: 'Brief history of the Fuente de Cibeles',
+                timeline1Tit: 'The Royal Commission', timeline1Text: 'Carlos III orders architect Ventura Rodríguez to design the fountain. The original plans conceive it as a monumental work that balances neoclassical aesthetics with public utility for Madrid.',
+                timeline2Tit: 'Sculptural Culmination', timeline2Text: 'The ensemble carved in Montesclaros marble is completed. Francisco Gutiérrez delivers the goddess and the chariot, while Roberto Michel sculpts the lions, standing out for their anatomical precision and mythological symbolism.',
+                timeline3Tit: 'Start of Operation', timeline3Text: 'After completing the pipelines with the Atocha water supply, the fountain officially begins to flow water. It becomes a vital supply point for citizens and water carriers of the town.',
+                timeline4Tit: 'Ornamental Transition', timeline4Text: 'With the expansion of running water in homes, the figures of the bear and the griffin are removed and public use of water for human consumption is prohibited, prioritizing its aesthetic and decorative function.',
+                timeline5Tit: 'The Great Move', timeline5Text: 'Architect López Salaberry moves the fountain to the center of the square. It is raised 3 meters above the ground to prevent it from being sunk by the new urban development and the two cherubs are added at the back of the chariot.',
+                ubicacionTit: 'Location', visitantesTit: 'Visitors', curiosidadesTit: 'Curiosities', fotosTit: 'Photos',
+                footerTit: 'Are you ready to discover Spanish monuments?', footerBoton: 'Explore the Monuments',
+                footerNombre: 'Monuments of Spain', footerTema: 'Theme', footerContacto: 'Contact', footerSobre: 'About Us', footerOpinion: 'Give us your opinion', footerComo: 'How it Works'
+            },
+            fr: {
+                idioma: '🌐 Français',
+                menuComo: 'Comment ça marche', menuSobre: 'À propos de nous', menuContacto: 'Contact', botonExplorar: 'Explorer les monuments',
+                titulo: 'Fuente de Cibeles',
+                queEsTit: 'Qu\'est-ce que c\'est et pourquoi a-t-elle été construite?',
+                queEs1: 'La Fuente de Cibeles est l\'une des fontaines monumentales les plus célèbres de Madrid, représentant la déesse romaine de la fertilité, Cybèle, sur un char tiré par des lions. Elle a été construite dans le cadre d\'un projet d\'embellissement urbain sous le règne de Charles III, connu comme "le meilleur maire de Madrid", pour orner le Paseo del Prado et doter la ville d\'infrastructures publiques modernes et artistiques.',
+                queEs2: 'Cette fontaine néoclassique a été conçue par l\'architecte Ventura Rodríguez et sculptée par Francisco Gutiérrez (la déesse Cybèle) et Roberto Michel (les lions). Depuis son inauguration en 1782, elle est devenue l\'un des symboles les plus reconnaissables de la capitale espagnole.',
+                historiaTit: 'Brève histoire de la Fuente de Cibeles',
+                timeline1Tit: 'La Commande Royale', timeline1Text: 'Charles III ordonne à l\'architecte Ventura Rodríguez de concevoir la fontaine. Les plans originaux la conçoivent comme une œuvre monumentale qui équilibre l\'esthétique néoclassique avec l\'utilité publique pour Madrid.',
+                timeline2Tit: 'Aboutissement Sculptural', timeline2Text: 'L\'ensemble sculpté dans le marbre de Montesclaros est terminé. Francisco Gutiérrez livre la déesse et le char, tandis que Roberto Michel sculpte les lions, se distinguant par leur précision anatomique et leur symbolisme mythologique.',
+                timeline3Tit: 'Début du Fonctionnement', timeline3Text: 'Après l\'achèvement des canalisations avec l\'arrivée d\'eau d\'Atocha, la fontaine commence officiellement à déverser de l\'eau. Elle devient un point d\'approvisionnement vital pour les citoyens et les porteurs d\'eau de la ville.',
+                timeline4Tit: 'Transition Ornementale', timeline4Text: 'Avec l\'expansion de l\'eau courante dans les foyers, les figures de l\'ours et du griffon sont retirées et l\'utilisation publique de l\'eau pour la consommation humaine est interdite, privilégiant sa fonction esthétique et décorative.',
+                timeline5Tit: 'Le Grand Transfert', timeline5Text: 'L\'architecte López Salaberry déplace la fontaine au centre de la place. Elle est surélevée de 3 mètres au-dessus du sol pour éviter qu\'elle ne soit enfoncée par le nouvel urbanisme et les deux amours sont ajoutés à l\'arrière du char.',
+                ubicacionTit: 'Emplacement', visitantesTit: 'Visiteurs', curiosidadesTit: 'Curiosités', fotosTit: 'Photos',
+                footerTit: 'Êtes-vous prêt à découvrir les monuments espagnols?', footerBoton: 'Explorer les Monuments',
+                footerNombre: 'Monuments d\'Espagne', footerTema: 'Thème', footerContacto: 'Contact', footerSobre: 'À propos de nous', footerOpinion: 'Donnez votre avis', footerComo: 'Comment ça marche'
+            }
+        };
+
+        function cambiarIdiomaDetalle(idioma) {
+            idiomaActual = idioma;
+            const t = traducciones[idioma];
+            
+            document.getElementById('idiomaActual').innerHTML = t.idioma;
+            document.getElementById('menuComo').innerText = t.menuComo;
+            document.getElementById('menuSobre').innerText = t.menuSobre;
+            document.getElementById('menuContacto').innerText = t.menuContacto;
+            document.getElementById('botonExplorar').innerText = t.botonExplorar;
+            document.getElementById('tituloMonumento').innerText = t.titulo;
+            document.getElementById('queEsTitulo').innerText = t.queEsTit;
+            document.getElementById('queEsTexto1').innerText = t.queEs1;
+            document.getElementById('queEsTexto2').innerText = t.queEs2;
+            document.getElementById('historiaTitulo').innerText = t.historiaTit;
+            document.getElementById('timeline1Tit').innerText = t.timeline1Tit;
+            document.getElementById('timeline1Text').innerText = t.timeline1Text;
+            document.getElementById('timeline2Tit').innerText = t.timeline2Tit;
+            document.getElementById('timeline2Text').innerText = t.timeline2Text;
+            document.getElementById('timeline3Tit').innerText = t.timeline3Tit;
+            document.getElementById('timeline3Text').innerText = t.timeline3Text;
+            document.getElementById('timeline4Tit').innerText = t.timeline4Tit;
+            document.getElementById('timeline4Text').innerText = t.timeline4Text;
+            document.getElementById('timeline5Tit').innerText = t.timeline5Tit;
+            document.getElementById('timeline5Text').innerText = t.timeline5Text;
+            document.getElementById('ubicacionTitulo').innerText = t.ubicacionTit;
+            document.getElementById('visitantesTitulo').innerText = t.visitantesTit;
+            document.getElementById('curiosidadesTitulo').innerText = t.curiosidadesTit;
+            document.getElementById('fotosTitulo').innerText = t.fotosTit;
+            document.getElementById('footerTitulo').innerText = t.footerTit;
+            document.getElementById('footerBoton').innerText = t.footerBoton;
+            document.getElementById('footerNombre').innerText = t.footerNombre;
+            document.getElementById('footerTema').innerText = t.footerTema;
+            document.getElementById('footerContacto').innerText = t.footerContacto;
+            document.getElementById('footerSobre').innerText = t.footerSobre;
+            document.getElementById('footerOpinion').innerText = t.footerOpinion;
+            document.getElementById('footerComo').innerText = t.footerComo;
+            
+            actualizarMensajeHora();
+        }
+
+        actualizarMensajeHora();
+    </script>
+</body>
+</html>
